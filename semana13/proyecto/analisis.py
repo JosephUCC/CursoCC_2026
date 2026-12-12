@@ -67,11 +67,25 @@ def anio_mayor(datos, columna):
      posicion_mas_alta = datos[columna].idxmax()
      anio = datos['Año'][posicion_mas_alta]
      valor = datos[columna][posicion_mas_alta]
-     return (int(anio),'Valor',int(valor))
+     return (int(anio),int(valor))
+
+def mi_pregunta(datos):
+     """
+     cuales años tuvieron mas de 25000 defunciones
+     """
+     filtro = datos['Defunciones'] > 25000
+     return datos[filtro][['Año','Defunciones']]
 
 
 if __name__ == "__main__":
      from datos import preparar_datos
 
      tabla = preparar_datos()
-     print(filtrar_periodo(tabla,2000,2010))
+     if tabla is None:
+          print('Datos no encontrados')
+     else:
+          print('Filtrar periodo: ',filtrar_periodo(tabla,2000,2010))
+          print('Años con saldo menor: ',anios_saldo_menor(tabla,50000))
+          print('Resumen general: ',resumen(tabla))
+          print('Año con mas nacimientos: ',anio_mayor(tabla,'Nacimientos'))
+          print('Años con mas x cantidad de defunciones',mi_pregunta(tabla))

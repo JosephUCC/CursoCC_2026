@@ -38,9 +38,9 @@ import matplotlib.pyplot as plt
 
 from datos import preparar_datos
 
-from analisis import filtrar_periodo, resumen, anio_mayor
+from analisis import filtrar_periodo,anios_saldo_menor, resumen, anio_mayor, mi_pregunta
 
-from graficos import graficar_tendencia
+from graficos import graficar_tendencia, graficar_periodo
 
 
 df = preparar_datos()
@@ -63,36 +63,57 @@ else:
       if opcion == '1':
          reporte = resumen(df)
          print("Resumen general:")
-         print(f'Cantidad de registros: {reporte['anios']}')
-         print(f'Total de nacimientos: {reporte['total_nacimientos']}')
-         print(f'Total de defunciones: {reporte['total_defunciones']}')
-         print(f'Promedio de nacimientos: {reporte['promedio_nacimientos']}')
+         print(f"Cantidad de registros: {reporte['anios']}")
+         print(f"Total de nacimientos: {reporte['total_nacimientos']}")
+         print(f"Total de defunciones: {reporte['total_defunciones']}")
+         print(f"Promedio de nacimientos: {reporte['promedio_nacimientos']}")
       elif opcion == "2":
-         inicio = int(input('Ingrese el año inicial: '))
-         fin = int(input('Ingrese el año final: '))
-         periodo = filtrar_periodo(df, inicio, fin)
-         print(periodo)
+         try:
+            inicio = int(input('Ingrese el año inicial: '))
+            fin = int(input('Ingrese el año final: '))
+            periodo = filtrar_periodo(df, inicio, fin)
+            print(periodo)
+         except ValueError:
+            print('Dato inválido. Por favor, ingrese solamente números enteros.')
+      elif opcion == '3':
+         try:
+            limite = int(input('Ingrese un limite: '))
+            resultado = anios_saldo_menor(df,limite)
+            print(f'Años con saldo menor que el limite {limite}: ',resultado)
+         except ValueError:
+            print('Dato inválido. Por favor, ingrese solamente números enteros.')
       elif opcion == '4':
-         datos = df
-         columna = input('Ingrese el dato que desee saber: ')
-         dato_mayor = anio_mayor(datos,columna)
-         print(f'Año: {dato_mayor[0]}')
-         print(f'Valor: {dato_mayor[1]}')
-         pass
+         try:
+            columna = input('Ingrese el dato que desee saber: ')
+            dato_mayor = anio_mayor(df,columna)
+            print(f'Año: {dato_mayor[0]}')
+            print(f'Valor: {dato_mayor[1]}')
+         except KeyError:
+            print('La columna ingresada no existe. Intente con Nacimientos o Defunciones.')
       elif opcion == '5':
-         pass
+         try:
+            defunciones = mi_pregunta(df)
+            print(f'Años con mas de 25000 defunciones: {defunciones}')
+         except ValueError:
+            print('Dato inválido. Por favor, ingrese solamente números enteros.')
       elif opcion == '6':
          graficar_tendencia(df,'grafico.png')
          plt.show()
       elif opcion == '7':
-         pass
+         try:
+            inicio = int(input('Ingrese el año de inicio: '))
+            fin = int(input('Ingrese el año final: '))
+            graficar_periodo(df,inicio,fin,'grafico_periodo.png')
+            plt.show()
+         except ValueError:
+            print('Dato inválido. Por favor, ingrese solamente números enteros.')
       elif opcion == '8':
          pass
       elif opcion == '0':
          break
          input('Saliendo del sistema. Precione Enter para cerrar')
       else: 
-         print('Opcion no valoda, por favor intente de nuevo.')
+         print('Opcion no valida, por favor intente de nuevo.')
       
 
 

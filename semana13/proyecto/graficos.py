@@ -39,11 +39,30 @@ Compruebe: python verificar.py graficos
 import matplotlib.pyplot as plt
 from analisis import filtrar_periodo
 
-def graficar_tendencia(df,archivo):
-    ejes = df.plot(
+def graficar_tendencia(datos,archivo):
+    ejes = datos.plot(
         x='Año',y=['Nacimientos','Defunciones'],
         title='Nacimientos y Defunciones en Costa rica',
         xlabel='Año',ylabel='Cantidad',
         figsize=(10,6))
     plt.savefig(archivo) 
     return ejes
+
+def graficar_periodo(datos, inicio, fin, archivo):
+  datos = filtrar_periodo(datos,inicio,fin)
+  ejes = datos.plot(
+    x='Año',y=['Nacimientos','Defunciones'],
+    title=f'Años {inicio} y {fin}',
+    xlabel='Los años',
+    ylabel='Cantidad de nacimientos y defunciones',
+    legend=True,
+    figsize=(10,6)
+  )
+  plt.tight_layout()
+  plt.savefig(archivo)
+  return ejes
+
+def graficar_saldo(datos, inicio, fin, archivo):
+   
+
+

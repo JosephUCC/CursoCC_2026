@@ -54,7 +54,7 @@ def agregar_saldo(datos):
      """
      """
      nuevo_df = datos.copy()
-     nuevo_df['saldo'] = nuevo_df['Nacimientos'] - nuevo_df['Defunciones']
+     nuevo_df['Saldo'] = nuevo_df['Nacimientos'] - nuevo_df['Defunciones']
      return nuevo_df
 
 def preparar_datos():
