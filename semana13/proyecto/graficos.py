@@ -62,7 +62,3 @@ def graficar_periodo(datos, inicio, fin, archivo):
   plt.savefig(archivo)
   return ejes
 
-def graficar_saldo(datos, inicio, fin, archivo):
-   
-
-
