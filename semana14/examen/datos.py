@@ -34,12 +34,14 @@ Revise:    python comprobar.py
 
 # Escriba TODO su código debajo de esta línea
 
+
 from pathlib import Path
 
 import pandas as pd
 
 RUTA = Path(__file__).parent / "generacion_electrica_cr.csv"
 
+#funcion para cargar y leer los datos de la ruta que ya definimos arriba
 def cargar_datos(ruta):
    try:
       df = pd.read_csv(ruta)
@@ -48,11 +50,14 @@ def cargar_datos(ruta):
       print(f'Error: no se encontro el archivo {ruta}')
       return None
 
+#funcion para agregar nueva columna de energia total
 def agregar_total(datos):
    nuevo_df = datos.copy()
    nuevo_df['Energia_Total'] = nuevo_df['Energia_Punta'] + nuevo_df['Energia_Valle'] + nuevo_df['Energia_Noche']
    return nuevo_df
 
+#funcion para validar si los datos existen y de ser asi se ejecuta
+#la funcion agregar total
 def preparar_datos():
    datos = cargar_datos(RUTA)
    if datos is None:

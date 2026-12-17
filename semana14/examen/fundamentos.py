@@ -44,11 +44,14 @@ Revise:    python comprobar.py
 
 # Escriba TODO su código debajo de esta línea
 
+#conversion de kwh a gwh y con el round,1 lo redondeamos con 1 decimal
 def a_gwh(kwh):
      gwh = kwh / 1000000
      gwh = round(gwh,1)
      return gwh
 
+#funcion para solicitar el anio, usamos try por si se ingresa un valor incorrecto
+#y el if para validar que los datos cumplan el requisito
 def pedir_anio(minimo, maximo):
      while True:
           try:
@@ -61,6 +64,8 @@ def pedir_anio(minimo, maximo):
           except ValueError:
                print('Error, entrada invalida.')
 
+#se recibe una lista de registros y se valida cual tiene mayor consumo
+#se almacena cada vuelta en un diccionario 
 def periodo_dominante(registros):
      conteo = {
           'punta': 0,

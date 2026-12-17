@@ -45,6 +45,8 @@ from graficos import graficar_por_anio, graficar_por_fuente
 
 from fundamentos import pedir_anio, a_gwh
 
+#funcion principal para correr el programa, validamos que los datos se puedan cargar
+#si tenemos datos entonces se despliega el menu para el usuario
 def main():
    df = preparar_datos()
    if df is None:

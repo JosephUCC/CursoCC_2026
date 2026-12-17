@@ -44,11 +44,13 @@ Revise:    python comprobar.py
 
 # Escriba TODO su código debajo de esta línea
 
+#se filtra por periodo con los datos, anio inicial y final
 def filtrar_periodo(datos, inicio, fin):
      filtro = (datos['Año'] >= inicio) & (datos['Año'] <= fin)
      return datos[filtro]
 
 
+#resumen general 
 def resumen(datos):
      energia_total = datos['Energia_Total'].sum()
      filtro = datos['Fuente'] == 'Hídrica'
@@ -66,8 +68,11 @@ def planta_record(datos, anio):
      if anio_filtrado.empty:
           return None
      else:
+          #con groupby agrupamos por planta y luego sumamos la energia total y lo almacenamos
           agrupar = anio_filtrado.groupby('Planta')['Energia_Total'].sum()
+          #con idxmax traemos el nombre de la planta que mas energia produjo
           planta_que_mas_produjo = agrupar.idxmax()
+          #obtenemos la cantidad maxima de energia 
           maxima_cantidad_producida = agrupar.max()
           return (planta_que_mas_produjo, int(maxima_cantidad_producida))
 
@@ -86,19 +91,29 @@ if __name__ == "__main__":
           #print(planta_record(tabla,2023))
 
           
+          #traemos los datos del anio 2023
           datos_2023 = filtrar_periodo(tabla,2023,2023)
+          #filtro de la fuente solar
           filtro_solar = datos_2023['Fuente'] == 'Solar'
+          #se suma la energia solar del 2023
           energia_solar = datos_2023[filtro_solar]['Energia_Total'].sum()
           print('Energia solar GWh: ',a_gwh(energia_solar))
 
+          #suma la energia total del 2023
           energia_total = datos_2023['Energia_Total'].sum()
+          #obtenemos el porcentaje y lo ingresamos en un round
+          #para redondear con 1 decimal
           porcentaje = round((energia_solar/energia_total)*100,1)
           print(f'Porcentaje: {porcentaje}')
 
+          #traemos los datos de la planta toro
           filtro_toro = datos_2023['Planta'] == 'Toro III'
+          #se suma la energia de esta planta en el 2023
           energia_toro = datos_2023[filtro_toro]['Energia_Total'].sum()
           print('Energia Planta Toro III: ',a_gwh(energia_toro))
 
+          #agrupamos por planta y sumamos la energia total
           agrupar = datos_2023.groupby('Planta')['Energia_Total'].sum()
+          #.sort es para ordenar el ranking
           print('Ranking: ',agrupar.sort_values(ascending=False))
           
