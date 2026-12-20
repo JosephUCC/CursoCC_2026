@@ -7,6 +7,7 @@ from analisis import filtrar_provincia
 from analisis import recargas_por_centro
 from analisis import consumo_por_provincia
 from analisis import resumen_nivel_consumo
+from analisis import recargas_por_provincia
 
 from graficos import grafico_consumo_por_provincia
 from graficos import grafico_nivel_consumo
@@ -55,9 +56,21 @@ def main():
                 for nivel,cantidad in resultado.items():
                     print(f'{nivel}: {cantidad} recargas.')
             elif opcion == '5':
-                pass
+                resultado = recargas_por_provincia(df)
+                for provincia, cantidad in resultado.items():
+                    print(f'Provincia: {provincia} - Cantidad de recargas: {cantidad}')
             elif opcion == '6':
-                pass
+                provincia = input('Ingrese la provincia que desea consultar: ').upper()
+                if provincia == 'SAN JOSE':
+                    provincia = 'SAN JOSÉ'
+                resultado = filtrar_provincia(df,provincia)
+                if resultado.empty:
+                    print('No se han encontrado registros de esa provincia')
+                else:
+                    filtro = resultado[['Provincia', 'Cantón', 'Centro de recarga', 'Consumo de energía', 'costoTotal', 'nivelConsumo']]
+                    print(f'Total de registros: {len(resultado)}')
+                    print(filtro)
+
             elif opcion == '7':
                 resultado = grafico_recargas_por_centro(df,'grafico_recargas_por_centro.png')
                 plt.show()

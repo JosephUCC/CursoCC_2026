@@ -20,6 +20,11 @@ def filtrar_provincia(df,provincia):
     filtro = df['Provincia'] == provincia
     return df[filtro]
 
+def recargas_por_provincia(df):
+    #contamos cuantas veces sale cada recarga por provincia con value counts
+    recarga_provincia = df['Provincia'].value_counts()
+    return recarga_provincia
+
 def recargas_por_centro(df):
     """
     Obtenemos cuantas recargas hay registradas por centro
