@@ -5,7 +5,7 @@ def resumen_general(df):
         'total_registros': len(df),
         'consumo_total': round(df['Consumo de energía'].sum(),2),
         'consumo_promedio': round(df['Consumo de energía'].mean(),2),
-        'consumo_maximo': df['Consumo de energía'].max(),
+        'consumo_maximo': float(df['Consumo de energía'].max()),
         'importe_total': round(df['costoTotal'].sum()),
         'importe_promedio': round(df['costoTotal'].mean()),
         'recargas_con_consumo': (df['estadoRecarga'] == 'Con consumo').sum(),
